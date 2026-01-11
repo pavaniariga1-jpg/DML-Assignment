@@ -1,0 +1,190 @@
+Type '\help' or '\?' for help; '\quit' to exit.
+ MySQL  JS > \sql
+Switching to SQL mode... Commands end with ;
+ MySQL  SQL > \connect root@localhost:3306
+Creating a session to 'root@localhost:3306'
+Fetching global names for auto-completion... Press ^C to stop.
+Your MySQL connection id is 19
+Server version: 8.0.44 MySQL Community Server - GPL
+No default schema selected; type \use <schema> to set one.
+ MySQL  localhost:3306 ssl  SQL > show databases;
++--------------------+
+| Database           |
++--------------------+
+| 82r                |
+| batch82r           |
+| college            |
+| information_schema |
+| movies             |
+| mysql              |
+| performance_schema |
+| restuarant         |
+| stdetails          |
+| sys                |
++--------------------+
+10 rows in set (0.0010 sec)
+ MySQL  localhost:3306 ssl  SQL > use batch82r;
+Default schema set to `batch82r`.
+Fetching global names, object names from `batch82r` for auto-completion... Press ^C to stop.
+ MySQL  localhost:3306 ssl  batch82r  SQL > create table students(s_id int, s_name varchar(40), email varchar(30), collegename varchar(20));
+Query OK, 0 rows affected (0.0375 sec)
+ MySQL  localhost:3306 ssl  batch82r  SQL > show tables;
++--------------------+
+| Tables_in_batch82r |
++--------------------+
+| student_details    |
+| students           |
++--------------------+
+2 rows in set (0.0041 sec)
+ MySQL  localhost:3306 ssl  batch82r  SQL > desc students;
++-------------+-------------+------+-----+---------+-------+
+| Field       | Type        | Null | Key | Default | Extra |
++-------------+-------------+------+-----+---------+-------+
+| s_id        | int         | YES  |     | NULL    |       |
+| s_name      | varchar(40) | YES  |     | NULL    |       |
+| email       | varchar(30) | YES  |     | NULL    |       |
+| collegename | varchar(20) | YES  |     | NULL    |       |
++-------------+-------------+------+-----+---------+-------+
+4 rows in set (0.0029 sec)
+ MySQL  localhost:3306 ssl  batch82r  SQL > alter table students add column s_age int;
+Query OK, 0 rows affected (0.0747 sec)
+
+Records: 0  Duplicates: 0  Warnings: 0
+ MySQL  localhost:3306 ssl  batch82r  SQL > desc students;
++-------------+-------------+------+-----+---------+-------+
+| Field       | Type        | Null | Key | Default | Extra |
++-------------+-------------+------+-----+---------+-------+
+| s_id        | int         | YES  |     | NULL    |       |
+| s_name      | varchar(40) | YES  |     | NULL    |       |
+| email       | varchar(30) | YES  |     | NULL    |       |
+| collegename | varchar(20) | YES  |     | NULL    |       |
+| s_age       | int         | YES  |     | NULL    |       |
++-------------+-------------+------+-----+---------+-------+
+5 rows in set (0.0017 sec)
+ MySQL  localhost:3306 ssl  batch82r  SQL > insert into students values(1, 'Pavani', 'pavani@gmail.com', 'SACET College',21), (2, 'Hema', 'hema13@gmail.com', 'ABC College', 22),(3, 'Divya Sree^C
+ MySQL  localhost:3306 ssl  batch82r  SQL > insert into students values(1, 'Pavani', 'pavani@gmail.com', 'SACET College',21), (2, 'Hema', 'hema13@gmail.com', 'ABC College', 22), (3, 'Ajay', 'ajay18@gamil.com', 'XYZ College' 23), (4, 'Arjun', 'arjun24@gmail.com', 'ABC College', 24), (5, 'Meena', 'meena123@gmail.com', 'XYZ College', 20);
+ERROR: 1064 (42000): You have an error in your SQL syntax; check the manual that corresponds to your MySQL server version for the right syntax to use near '23), (4, 'Arjun', 'arjun24@gmail.com', 'ABC College', 24), (5, 'Meena', 'meena12' at line 1
+ MySQL  localhost:3306 ssl  batch82r  SQL > insert into students values(1, 'Pavani', 'pavani@gmail.com', 'ABC College', 21), (2, 'Hema', 'hema13@gmail.com','DEF College', 23), (3, 'Ajay', 'ajay18@gmail.com','ABC College', 22), (4, 'Arjun', 'arjun24@gmail.com', 'XYZ College', 20), (5, 'Meena', 'meena123@gmail.com', 'DEF College', 23);^C
+ MySQL  localhost:3306 ssl  batch82r  SQL > insert into students values(1, 'Pavani', 'pavani@gmail.com', 'ABC College', 21), (2, 'Hema', 'hema13@gmail.com', 'XYZ College', 22), (3, 'Ajay', 'ajay12@gmail.com', 'DEF College', 23), (4, 'Arjun', 'arjun24@gamil.com', 'ABC College', 21), (5, 'Meena', 'meena123@gmail.com', 'XYZ College', 20);
+Query OK, 5 rows affected (0.0175 sec)
+
+Records: 5  Duplicates: 0  Warnings: 0
+ MySQL  localhost:3306 ssl  batch82r  SQL > select * from students;
++------+--------+--------------------+-------------+-------+
+| s_id | s_name | email              | collegename | s_age |
++------+--------+--------------------+-------------+-------+
+|    1 | Pavani | pavani@gmail.com   | ABC College |    21 |
+|    2 | Hema   | hema13@gmail.com   | XYZ College |    22 |
+|    3 | Ajay   | ajay12@gmail.com   | DEF College |    23 |
+|    4 | Arjun  | arjun24@gamil.com  | ABC College |    21 |
+|    5 | Meena  | meena123@gmail.com | XYZ College |    20 |
++------+--------+--------------------+-------------+-------+
+5 rows in set (0.0005 sec)
+ MySQL  localhost:3306 ssl  batch82r  SQL > update students set collegename = 'PQR College' where s_id=3;
+Query OK, 1 row affected (0.0065 sec)
+
+Rows matched: 1  Changed: 1  Warnings: 0
+ MySQL  localhost:3306 ssl  batch82r  SQL > select * from students;
++------+--------+--------------------+-------------+-------+
+| s_id | s_name | email              | collegename | s_age |
++------+--------+--------------------+-------------+-------+
+|    1 | Pavani | pavani@gmail.com   | ABC College |    21 |
+|    2 | Hema   | hema13@gmail.com   | XYZ College |    22 |
+|    3 | Ajay   | ajay12@gmail.com   | PQR College |    23 |
+|    4 | Arjun  | arjun24@gamil.com  | ABC College |    21 |
+|    5 | Meena  | meena123@gmail.com | XYZ College |    20 |
++------+--------+--------------------+-------------+-------+
+5 rows in set (0.0005 sec)
+ MySQL  localhost:3306 ssl  batch82r  SQL > delete from students where s_id=5;
+Query OK, 1 row affected (0.0055 sec)
+ MySQL  localhost:3306 ssl  batch82r  SQL > select * from students;
++------+--------+-------------------+-------------+-------+
+| s_id | s_name | email             | collegename | s_age |
++------+--------+-------------------+-------------+-------+
+|    1 | Pavani | pavani@gmail.com  | ABC College |    21 |
+|    2 | Hema   | hema13@gmail.com  | XYZ College |    22 |
+|    3 | Ajay   | ajay12@gmail.com  | PQR College |    23 |
+|    4 | Arjun  | arjun24@gamil.com | ABC College |    21 |
++------+--------+-------------------+-------------+-------+
+4 rows in set (0.0006 sec)
+ MySQL  localhost:3306 ssl  batch82r  SQL > select s_name, email from students where collegename='ABC College';
++--------+-------------------+
+| s_name | email             |
++--------+-------------------+
+| Pavani | pavani@gmail.com  |
+| Arjun  | arjun24@gamil.com |
++--------+-------------------+
+2 rows in set (0.0005 sec)
+ MySQL  localhost:3306 ssl  batch82r  SQL > alter table students modify email char(100);
+Query OK, 4 rows affected (0.0813 sec)
+
+Records: 4  Duplicates: 0  Warnings: 0
+ MySQL  localhost:3306 ssl  batch82r  SQL > show tables;
++--------------------+
+| Tables_in_batch82r |
++--------------------+
+| student_details    |
+| students           |
++--------------------+
+2 rows in set (0.0017 sec)
+ MySQL  localhost:3306 ssl  batch82r  SQL > desc students;
++-------------+-------------+------+-----+---------+-------+
+| Field       | Type        | Null | Key | Default | Extra |
++-------------+-------------+------+-----+---------+-------+
+| s_id        | int         | YES  |     | NULL    |       |
+| s_name      | varchar(40) | YES  |     | NULL    |       |
+| email       | char(100)   | YES  |     | NULL    |       |
+| collegename | varchar(20) | YES  |     | NULL    |       |
+| s_age       | int         | YES  |     | NULL    |       |
++-------------+-------------+------+-----+---------+-------+
+5 rows in set (0.0016 sec)
+ MySQL  localhost:3306 ssl  batch82r  SQL > alter table students modify email varchar(100);
+Query OK, 4 rows affected (0.0798 sec)
+
+Records: 4  Duplicates: 0  Warnings: 0
+ MySQL  localhost:3306 ssl  batch82r  SQL > desc students;
++-------------+--------------+------+-----+---------+-------+
+| Field       | Type         | Null | Key | Default | Extra |
++-------------+--------------+------+-----+---------+-------+
+| s_id        | int          | YES  |     | NULL    |       |
+| s_name      | varchar(40)  | YES  |     | NULL    |       |
+| email       | varchar(100) | YES  |     | NULL    |       |
+| collegename | varchar(20)  | YES  |     | NULL    |       |
+| s_age       | int          | YES  |     | NULL    |       |
++-------------+--------------+------+-----+---------+-------+
+5 rows in set (0.0016 sec)
+ MySQL  localhost:3306 ssl  batch82r  SQL > alter table students rename column collegename to college_name;
+Query OK, 0 rows affected (0.0173 sec)
+
+Records: 0  Duplicates: 0  Warnings: 0
+ MySQL  localhost:3306 ssl  batch82r  SQL > desc students;
++--------------+--------------+------+-----+---------+-------+
+| Field        | Type         | Null | Key | Default | Extra |
++--------------+--------------+------+-----+---------+-------+
+| s_id         | int          | YES  |     | NULL    |       |
+| s_name       | varchar(40)  | YES  |     | NULL    |       |
+| email        | varchar(100) | YES  |     | NULL    |       |
+| college_name | varchar(20)  | YES  |     | NULL    |       |
+| s_age        | int          | YES  |     | NULL    |       |
++--------------+--------------+------+-----+---------+-------+
+5 rows in set (0.0024 sec)
+ MySQL  localhost:3306 ssl  batch82r  SQL > insert into students (s_id, s_name, email, college_name, age) values(6, 'Priya', 'priya27@gmail.com', 'ABC College', 21), (7, 'Rahul', 'rahul@gmail.com', 'XYZ  College', 22), (8, 'Sneha', 'sneha@gmail.com', 'DEF College', 20);
+ERROR: 1054 (42S22): Unknown column 'age' in 'field list'
+ MySQL  localhost:3306 ssl  batch82r  SQL > insert into students (s_id, s_name, email, college_name, s_age) values(6, 'Priya', 'priya@gmail.com', 'ABC College', 21), (7, 'Rahul', 'rahul@gmail.com', 'XYZ College', 22), (8, 'Sneha', 'sneha@gmail.com', 'DEF College', 20);
+Query OK, 3 rows affected (0.0035 sec)
+
+Records: 3  Duplicates: 0  Warnings: 0
+ MySQL  localhost:3306 ssl  batch82r  SQL > select * from students;
++------+--------+-------------------+--------------+-------+
+| s_id | s_name | email             | college_name | s_age |
++------+--------+-------------------+--------------+-------+
+|    1 | Pavani | pavani@gmail.com  | ABC College  |    21 |
+|    2 | Hema   | hema13@gmail.com  | XYZ College  |    22 |
+|    3 | Ajay   | ajay12@gmail.com  | PQR College  |    23 |
+|    4 | Arjun  | arjun24@gamil.com | ABC College  |    21 |
+|    6 | Priya  | priya@gmail.com   | ABC College  |    21 |
+|    7 | Rahul  | rahul@gmail.com   | XYZ College  |    22 |
+|    8 | Sneha  | sneha@gmail.com   | DEF College  |    20 |
++------+--------+-------------------+--------------+-------+
+7 rows in set (0.0006 sec)
+ MySQL  localhost:3306 ssl  batch82r  SQL >
